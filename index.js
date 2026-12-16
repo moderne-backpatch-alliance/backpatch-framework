@@ -6425,6 +6425,17 @@ Framework.prototype._request_continue = function(req, res, headers, protocol) {
 	// Validate if this request is a file (static file)
 	if (req.isStaticFile) {
 
+		// Stops path travelsation outside of "public" directory
+		// A potential security issue
+		for (var i = 0; i < req.uri.pathname.length; i++) {
+			var c = req.uri.pathname[i];
+			var n = req.uri.pathname[i + 1];
+			if ((c === '.' && n === '/') || (c === '%' && n === '2' && req.uri.pathname[i + 2] === 'e')) {
+				self.response404(req, res);
+				return self;
+			}
+		}
+
 		self.stats.request.file++;
 
 		if (!self._length_files) {
