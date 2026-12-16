@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.9.9-backpatch-00002
+baseline: v1.9.8+backpatch.baseline
+fixes:
+  - cve: CVE-2019-8903
+    upstream_fix_url: https://github.com/totaljs/framework/commit/c37cafbf3e379a98db71c1125533d1e8d5b5aef7
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2019-8903
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-framework/commit/4261e1657e41
+    basis: adapted
+    artifacts:
+      - total.js
+    note: "New in this release; upstream's fix in 3.2.3 (c37cafb, 75f43de, de16238), adapted to 1.9.8: upstream's final check in the static file branch of request handling, with 1.9.8's 404 response. The test is ours, as upstream's fix has none."
+tests:
+  commit: 4261e1657e41c78c4a90a1605dae34dec387dcd1
+  command: each of test/run.sh's six test files at the tested commit with the packed files, judged by its success line, recorded into the JUnit report
+  runtime: Node.js v8.17.0, macOS 27.2 arm64
+  report: total.js-1.9.9-backpatch-00002-tests.zip
+  report_sha256: 67ae8797b07273b0ce1b68acc4a1a8bebb194a15ad4d25f938a19a3c41670312
+  result: pass
+  note: "upstream's test/run.sh files on Node.js 8 at the tested commit: 4 tests, 4 passed, 0 failed, 0 skipped. The CVE tests (test/cve-2019-8903/test.js), with this release's production lines reverted at the tested commit: 1 tests, 0 passed, 1 failed, 0 skipped; with them: 1 tests, 1 passed, 0 failed, 0 skipped. Built with no build step, npm pack --ignore-scripts in a directory named total.js, 11 of npmjs's 15 files for 1.9.8 are identical; the rest are index.js, package.json. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
